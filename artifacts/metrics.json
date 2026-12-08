@@ -1,0 +1,180 @@
+{
+  "keyword": {
+    "method": "keyword",
+    "questions": 8,
+    "hit_at_1": 0.75,
+    "recall_at_3": 1.0,
+    "mrr": 0.875,
+    "details": [
+      {
+        "question": "The primary database is down and writes are timing out. What should we do?",
+        "expected_document": "database-failover",
+        "retrieved_documents": [
+          "kafka-consumer-lag",
+          "database-failover",
+          "database-failover"
+        ],
+        "rank": 2
+      },
+      {
+        "question": "Events are falling behind and dashboards are stale because the queue consumers cannot keep up.",
+        "expected_document": "kafka-consumer-lag",
+        "retrieved_documents": [
+          "kafka-consumer-lag",
+          "kafka-consumer-lag",
+          "kubernetes-crashloop"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Pods keep restarting and readiness checks never pass after a release.",
+        "expected_document": "kubernetes-crashloop",
+        "retrieved_documents": [
+          "deployment-rollback",
+          "kubernetes-crashloop",
+          "kubernetes-crashloop"
+        ],
+        "rank": 2
+      },
+      {
+        "question": "Checkout charges are timing out and we are worried about duplicate authorizations.",
+        "expected_document": "payment-api-timeout",
+        "retrieved_documents": [
+          "payment-api-timeout",
+          "kafka-consumer-lag",
+          "payment-api-timeout"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Cache hit ratio collapsed and database CPU spiked when a popular key expired.",
+        "expected_document": "cache-stampede",
+        "retrieved_documents": [
+          "cache-stampede",
+          "cache-stampede",
+          "kafka-consumer-lag"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Error rate rose immediately after deploy. How do we return to the last good version?",
+        "expected_document": "deployment-rollback",
+        "retrieved_documents": [
+          "deployment-rollback",
+          "deployment-rollback",
+          "kubernetes-crashloop"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "How should we rebuild the old DB primary after promoting a replica?",
+        "expected_document": "database-failover",
+        "retrieved_documents": [
+          "database-failover",
+          "kubernetes-crashloop",
+          "deployment-rollback"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "What should we check before scaling event consumers?",
+        "expected_document": "kafka-consumer-lag",
+        "retrieved_documents": [
+          "kafka-consumer-lag",
+          "kafka-consumer-lag",
+          "deployment-rollback"
+        ],
+        "rank": 1
+      }
+    ]
+  },
+  "hybrid_tfidf": {
+    "method": "hybrid_tfidf",
+    "questions": 8,
+    "hit_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "details": [
+      {
+        "question": "The primary database is down and writes are timing out. What should we do?",
+        "expected_document": "database-failover",
+        "retrieved_documents": [
+          "database-failover",
+          "database-failover",
+          "kafka-consumer-lag"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Events are falling behind and dashboards are stale because the queue consumers cannot keep up.",
+        "expected_document": "kafka-consumer-lag",
+        "retrieved_documents": [
+          "kafka-consumer-lag",
+          "kafka-consumer-lag",
+          "kafka-consumer-lag"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Pods keep restarting and readiness checks never pass after a release.",
+        "expected_document": "kubernetes-crashloop",
+        "retrieved_documents": [
+          "kubernetes-crashloop",
+          "kubernetes-crashloop",
+          "deployment-rollback"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Checkout charges are timing out and we are worried about duplicate authorizations.",
+        "expected_document": "payment-api-timeout",
+        "retrieved_documents": [
+          "payment-api-timeout",
+          "payment-api-timeout",
+          "payment-api-timeout"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Cache hit ratio collapsed and database CPU spiked when a popular key expired.",
+        "expected_document": "cache-stampede",
+        "retrieved_documents": [
+          "cache-stampede",
+          "cache-stampede",
+          "database-failover"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Error rate rose immediately after deploy. How do we return to the last good version?",
+        "expected_document": "deployment-rollback",
+        "retrieved_documents": [
+          "deployment-rollback",
+          "deployment-rollback",
+          "kubernetes-crashloop"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "How should we rebuild the old DB primary after promoting a replica?",
+        "expected_document": "database-failover",
+        "retrieved_documents": [
+          "database-failover",
+          "cache-stampede",
+          "database-failover"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "What should we check before scaling event consumers?",
+        "expected_document": "kafka-consumer-lag",
+        "retrieved_documents": [
+          "kafka-consumer-lag",
+          "kafka-consumer-lag",
+          "deployment-rollback"
+        ],
+        "rank": 1
+      }
+    ]
+  }
+}
